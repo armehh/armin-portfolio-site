@@ -18,7 +18,7 @@ Personal portfolio website showcasing my experience, projects and technical skil
 - HTML, CSS and vanilla JavaScript (no framework)
 - Fonts: Space Grotesk and Inter (Google Fonts)
 - Hosting: Render (static site), auto-deployed from `main`
-- Backend: [describe, e.g. contact form handler]
+- Backend: Node.js and Express API that emails contact form messages through Resend
 
 ## Project Structure
 
@@ -30,7 +30,8 @@ armin-portfolio-site/
 │   ├── css/style.css   # Styling
 │   ├── js/script.js    # Rendering and interactions
 │   └── favicon.svg
-├── backend/            # [describe what it does]
+├── cv/cv.html          # CV source, print to PDF (A4) to update portfolio/Armin_Rafiqin_CV.pdf
+├── backend/            # Contact form API
 └── README.md
 ```
 

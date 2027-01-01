@@ -606,7 +606,7 @@ section{ padding: 5rem 0; }
     linear-gradient(160deg, var(--navy), #0f2350);
 }
 .project-media video{ display: block; }
-.project-media-wide video{ width: 100%; height: 100%; object-fit: cover; }
+.project-media-wide video, .project-media-wide img{ display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .project-media-phone video{
   height: 262px; width: auto;
   margin: 14px auto;
@@ -641,6 +641,7 @@ section{ padding: 5rem 0; }
   margin-top: auto; padding-top: 1.1rem;
 }
 .project-card-footer .expand-btn{ margin-top: 0; }
+.project-links{ display: inline-flex; gap: 1.1rem; }
 .repo-link{ font-size: 0.83rem; font-weight: 600; color: var(--text-muted); transition: color .2s ease; }
 .repo-link:hover{ color: var(--grad-2); }
 

@@ -90,7 +90,7 @@ CONTENT.experience.forEach((item, i) => {
       <p class="timeline-org">${esc(item.org)}</p>
       <p class="timeline-dates">${esc(item.dates)}</p>
       <ul>${bulletsHtml}</ul>
-      <button class="expand-btn" data-type="experience" data-index="${i}">Learn more</button>
+      ${item.expand ? `<button type="button" class="expand-btn" data-type="experience" data-index="${i}">Learn more</button>` : ""}
     </div>`;
   timelineEl.appendChild(div);
 });
@@ -101,6 +101,9 @@ function projectMediaHtml(p) {
   if (m.flow) {
     return `<div class="project-media project-media-flow" aria-hidden="true">${m.flow.map((f) => `<span>${esc(f)}</span>`).join("<i></i>")}</div>`;
   }
+  if (m.image) {
+    return `<div class="project-media project-media-${m.layout}"><img src="${m.image}" alt="${esc(p.title)} screenshot" loading="lazy"></div>`;
+  }
   return `<div class="project-media project-media-${m.layout}">
       <video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="none" aria-label="${esc(p.title)} demo"></video>
     </div>`;
@@ -109,8 +112,11 @@ function projectMediaHtml(p) {
 const projectGrid = document.getElementById("project-grid");
 CONTENT.projects.forEach((p, i) => {
   const bulletsHtml = p.bullets.map((b) => `<li>${esc(b)}</li>`).join("");
+  const liveLinkHtml = p.liveUrl
+    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="repo-link" aria-label="Live demo of ${esc(p.title)}">Live Demo ↗</a>`
+    : "";
   const repoLinkHtml = p.repoUrl
-    ? `<a href="${p.repoUrl}" target="_blank" rel="noopener" class="repo-link">View Code ↗</a>`
+    ? `<a href="${p.repoUrl}" target="_blank" rel="noopener" class="repo-link" aria-label="View code for ${esc(p.title)}">View Code ↗</a>`
     : "";
   const div = document.createElement("div");
   div.className = "project-card reveal";
@@ -124,7 +130,7 @@ CONTENT.projects.forEach((p, i) => {
       <div class="tags project-stack">${(p.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
       <div class="project-card-footer">
         <button type="button" class="expand-btn" data-type="project" data-index="${i}" aria-label="Learn more about ${esc(p.title)}">Learn more</button>
-        ${repoLinkHtml}
+        <span class="project-links">${liveLinkHtml}${repoLinkHtml}</span>
       </div>
     </div>`;
   projectGrid.appendChild(div);
