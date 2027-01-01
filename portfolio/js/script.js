@@ -1,5 +1,7 @@
 
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 }[c]));
@@ -21,10 +23,10 @@ document.getElementById("hero-photo").src = CONTENT.hero.photo;
 document.getElementById("hero-photo").alt = `${CONTENT.hero.nameLine1} ${CONTENT.hero.nameLine2}`;
 document.getElementById("download-cv-btn").href = CONTENT.hero.cvFile;
 document.getElementById("hero-contact").innerHTML = `
-  ${esc(CONTENT.hero.location)} &nbsp;·&nbsp;
-  <a href="${CONTENT.hero.phoneHref}">${esc(CONTENT.hero.phoneDisplay)}</a> &nbsp;·&nbsp;
-  <a href="mailto:${CONTENT.hero.email}">${esc(CONTENT.hero.email)}</a> &nbsp;·&nbsp;
-  <a href="${CONTENT.hero.linkedinUrl}" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+  <span>${esc(CONTENT.hero.location)}</span>
+  <a href="${CONTENT.hero.phoneHref}">${esc(CONTENT.hero.phoneDisplay)}</a>
+  <a href="mailto:${CONTENT.hero.email}">${esc(CONTENT.hero.email)}</a>
+  <a href="${CONTENT.hero.linkedinUrl}" target="_blank" rel="noopener">LinkedIn</a>
   <a href="${CONTENT.hero.githubUrl}" target="_blank" rel="noopener">GitHub</a>
 `;
 
@@ -32,6 +34,8 @@ document.getElementById("hero-float-cards").innerHTML = (CONTENT.hero.floatCards
   .slice(0, 3)
   .map((c, i) => `<div class="float-card fc-${i + 1}"><strong>${esc(c.value)}</strong><span>${esc(c.label)}</span></div>`)
   .join("");
+
+document.getElementById("footer-year").textContent = new Date().getFullYear();
 
 document.getElementById("rail-linkedin").href = CONTENT.hero.linkedinUrl;
 document.getElementById("rail-github").href = CONTENT.hero.githubUrl;
@@ -46,7 +50,8 @@ document.getElementById("footer-links").innerHTML = `
 
 const marqueeItems = [...new Set(CONTENT.skillCategories.flatMap((c) => c.items))];
 const marqueeHtml = marqueeItems.map((t) => `<span class="marquee-item">${esc(t)}</span>`).join("");
-document.getElementById("marquee-track").innerHTML = marqueeHtml + marqueeHtml;
+document.getElementById("marquee-track").innerHTML =
+  `<div class="marquee-group">${marqueeHtml}</div><div class="marquee-group" aria-hidden="true">${marqueeHtml}</div>`;
 
 document.getElementById("stats-title").textContent = CONTENT.statsIntro.title;
 document.getElementById("stats-text").textContent = CONTENT.statsIntro.text;
@@ -90,6 +95,17 @@ CONTENT.experience.forEach((item, i) => {
   timelineEl.appendChild(div);
 });
 
+function projectMediaHtml(p) {
+  const m = p.media;
+  if (!m) return "";
+  if (m.flow) {
+    return `<div class="project-media project-media-flow" aria-hidden="true">${m.flow.map((f) => `<span>${esc(f)}</span>`).join("<i></i>")}</div>`;
+  }
+  return `<div class="project-media project-media-${m.layout}">
+      <video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="none" aria-label="${esc(p.title)} demo"></video>
+    </div>`;
+}
+
 const projectGrid = document.getElementById("project-grid");
 CONTENT.projects.forEach((p, i) => {
   const bulletsHtml = p.bullets.map((b) => `<li>${esc(b)}</li>`).join("");
@@ -99,14 +115,17 @@ CONTENT.projects.forEach((p, i) => {
   const div = document.createElement("div");
   div.className = "project-card reveal";
   div.innerHTML = `
-    <div class="project-glow"></div>
-    <span class="project-tag">${esc(p.tag)}</span>
-    <h3>${esc(p.title)}</h3>
-    <p class="project-sub">${esc(p.subtitle)}</p>
-    <ul>${bulletsHtml}</ul>
-    <div class="project-card-footer">
-      <button class="expand-btn" data-type="project" data-index="${i}">Learn more</button>
-      ${repoLinkHtml}
+    ${projectMediaHtml(p)}
+    <div class="project-content">
+      <span class="project-tag">${esc(p.tag)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p class="project-sub">${esc(p.subtitle)}</p>
+      <ul class="project-points">${bulletsHtml}</ul>
+      <div class="tags project-stack">${(p.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="project-card-footer">
+        <button type="button" class="expand-btn" data-type="project" data-index="${i}" aria-label="Learn more about ${esc(p.title)}">Learn more</button>
+        ${repoLinkHtml}
+      </div>
     </div>`;
   projectGrid.appendChild(div);
 });
@@ -165,24 +184,39 @@ const modalTitle = document.getElementById("modal-title");
 const modalSub = document.getElementById("modal-sub");
 const modalBody = document.getElementById("modal-body");
 
-function openModal({ title, sub, tag, images, bodyParagraphs }) {
+const modalVideo = document.getElementById("modal-video");
+const modalBox = modalOverlay.querySelector(".modal-box");
+let modalOpener = null;
+
+function openModal({ title, sub, tag, images, video, poster, bodyParagraphs }) {
   modalTitle.textContent = title;
   if (sub) { modalSub.textContent = sub; modalSub.style.display = "block"; } else { modalSub.style.display = "none"; }
   if (tag) { modalTag.textContent = tag; modalTag.style.display = "inline-block"; } else { modalTag.style.display = "none"; }
 
   const imgs = images && images.length ? images : [];
-  if (imgs.length) {
+  modalThumbs.innerHTML = "";
+  modalMainImage.style.display = imgs.length ? "block" : "none";
+  modalVideo.style.display = video ? "block" : "none";
+  if (video) {
+    modalGallery.style.display = "block";
+    modalVideo.poster = poster || "";
+    modalVideo.src = video;
+    if (!prefersReducedMotion) modalVideo.play().catch(() => {});
+  } else if (imgs.length) {
     modalGallery.style.display = "block";
     modalMainImage.src = imgs[0];
-    modalThumbs.innerHTML = "";
+    modalMainImage.alt = `${title}, photo 1`;
     if (imgs.length > 1) {
       imgs.forEach((src, i) => {
-        const thumb = document.createElement("img");
-        thumb.src = src;
+        const thumb = document.createElement("button");
+        thumb.type = "button";
         thumb.className = i === 0 ? "active" : "";
+        thumb.setAttribute("aria-label", `Show photo ${i + 1}`);
+        thumb.innerHTML = `<img src="${src}" alt="">`;
         thumb.addEventListener("click", () => {
           modalMainImage.src = src;
-          modalThumbs.querySelectorAll("img").forEach((t) => t.classList.remove("active"));
+          modalMainImage.alt = `${title}, photo ${i + 1}`;
+          modalThumbs.querySelectorAll("button").forEach((t) => t.classList.remove("active"));
           thumb.classList.add("active");
         });
         modalThumbs.appendChild(thumb);
@@ -195,14 +229,31 @@ function openModal({ title, sub, tag, images, bodyParagraphs }) {
   modalBody.innerHTML = bodyParagraphs.map((p) => `<p>${esc(p)}</p>`).join("");
   modalOverlay.classList.add("active");
   document.body.style.overflow = "hidden";
+  modalBox.scrollTop = 0;
+  modalOpener = document.activeElement;
+  modalBox.focus({ preventScroll: true });
 }
 function closeModal() {
+  if (!modalOverlay.classList.contains("active")) return;
+  modalVideo.pause();
   modalOverlay.classList.remove("active");
   document.body.style.overflow = "";
+  if (modalOpener) modalOpener.focus({ preventScroll: true });
 }
 document.getElementById("modal-close").addEventListener("click", closeModal);
 modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+document.addEventListener("keydown", (e) => {
+  if (!modalOverlay.classList.contains("active")) return;
+  if (e.key === "Escape") { closeModal(); return; }
+  if (e.key !== "Tab") return;
+  const items = [...modalBox.querySelectorAll("button, video")].filter((el) => el.offsetParent);
+  const first = items[0];
+  const last = items[items.length - 1];
+  const active = document.activeElement;
+  if (!modalBox.contains(active)) { e.preventDefault(); first.focus(); }
+  else if (e.shiftKey && (active === first || active === modalBox)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+});
 
 document.addEventListener("click", (e) => {
   const btn = e.target.closest(".expand-btn");
@@ -215,7 +266,7 @@ document.addEventListener("click", (e) => {
     openModal({ title: d.title, sub: d.org, tag: d.dates, images: d.expand.images, bodyParagraphs: d.expand.body });
   } else if (type === "project") {
     const d = CONTENT.projects[idx];
-    openModal({ title: d.title, sub: d.subtitle, tag: d.tag, images: d.expand.images, bodyParagraphs: d.expand.body });
+    openModal({ title: d.title, sub: d.subtitle, tag: d.tag, images: d.expand.images, video: d.media && d.media.video, poster: d.media && d.media.poster, bodyParagraphs: d.expand.body });
   } else if (type === "skill") {
     const d = CONTENT.skillCategories[idx];
     openModal({ title: d.title, sub: null, tag: null, images: d.expand.images, bodyParagraphs: d.expand.body });
@@ -239,15 +290,49 @@ sectionIds.forEach((id, i) => {
 const railDots = document.querySelectorAll(".rail-dot");
 const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
+const navLinkEls = document.querySelectorAll(".nav-links a");
+const darkSections = ["top", "contact"];
+
+function setActiveSection(id) {
+  railDots.forEach((d) => d.classList.toggle("active", d.dataset.section === id));
+  navLinkEls.forEach((a) => {
+    const isActive = a.getAttribute("href") === `#${id}`;
+    a.classList.toggle("active", isActive);
+    if (isActive) a.setAttribute("aria-current", "true");
+    else a.removeAttribute("aria-current");
+  });
+  document.body.classList.toggle("rails-on-dark", darkSections.includes(id));
+}
+
 const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const id = entry.target.id;
-      railDots.forEach((d) => d.classList.toggle("active", d.dataset.section === id));
-    }
+    if (entry.isIntersecting) setActiveSection(entry.target.id || "");
   });
-}, { threshold: 0.3 });
-sectionEls.forEach((el) => sectionObserver.observe(el));
+}, { rootMargin: "-50% 0px -50% 0px" });
+[...sectionEls, document.querySelector(".stats-section")].forEach((el) => sectionObserver.observe(el));
+
+const navbar = document.querySelector(".navbar");
+const navToggle = document.getElementById("nav-toggle");
+function setMenu(open) {
+  navbar.classList.toggle("menu-open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+}
+navToggle.addEventListener("click", () => setMenu(!navbar.classList.contains("menu-open")));
+navLinkEls.forEach((a) => a.addEventListener("click", () => setMenu(false)));
+document.addEventListener("click", (e) => { if (!navbar.contains(e.target)) setMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navbar.classList.contains("menu-open")) { setMenu(false); navToggle.focus(); }
+});
+
+if (!prefersReducedMotion) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.35 });
+  document.querySelectorAll(".project-media video").forEach((v) => videoObserver.observe(v));
+}
 
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -300,7 +385,8 @@ function typeLoop() {
   }
   setTimeout(typeLoop, deleting ? 35 : 65);
 }
-typeLoop();
+if (prefersReducedMotion) typeTarget.textContent = phrases[0];
+else typeLoop();
 
 const CONTACT_API_URL = "https://armin-backend-c2f6.onrender.com/api/contact";
 
@@ -319,6 +405,9 @@ form.addEventListener("submit", async (e) => {
   submitBtn.textContent = "Sending...";
   statusEl.textContent = "";
   statusEl.className = "contact-status";
+  const slowTimer = setTimeout(() => {
+    statusEl.textContent = "Still sending. The server may take up to a minute to wake up.";
+  }, 5000);
 
   try {
     const res = await fetch(CONTACT_API_URL, {
@@ -336,9 +425,10 @@ form.addEventListener("submit", async (e) => {
       statusEl.className = "contact-status error";
     }
   } catch (err) {
-    statusEl.textContent = "Couldn't reach the server. Please try again later.";
+    statusEl.textContent = `Couldn't reach the server. Please email me directly at ${CONTENT.hero.email}.`;
     statusEl.className = "contact-status error";
   } finally {
+    clearTimeout(slowTimer);
     submitBtn.disabled = false;
     submitBtn.textContent = "Send Message";
   }

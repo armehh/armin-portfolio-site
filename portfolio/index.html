@@ -4,12 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Armin Rafiqin | Software Engineering Portfolio</title>
+<meta name="description" content="Software Engineering (Multimedia) student at UKM building full-stack web apps, mobile platforms and Unity games. Open to front-end, web and mobile developer roles.">
+<meta name="theme-color" content="#0b1730">
+<link rel="canonical" href="https://armin-portfolio-preview.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Armin Rafiqin | Software Engineering Portfolio">
+<meta property="og:description" content="Software Engineering (Multimedia) student at UKM building full-stack web apps, mobile platforms and Unity games. Open to front-end, web and mobile developer roles.">
+<meta property="og:url" content="https://armin-portfolio-preview.onrender.com/">
+<meta property="og:image" content="https://armin-portfolio-preview.onrender.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<a href="#main" class="skip-link">Skip to content</a>
 
 <nav class="side-rail side-rail-left" id="section-rail" aria-label="Section navigation"></nav>
 
@@ -29,7 +43,7 @@
 <header class="navbar">
   <div class="container navbar-inner">
     <a href="#top" class="logo">Armin<span>.</span></a>
-    <nav class="nav-links">
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
@@ -38,9 +52,13 @@
       <a href="#contact">Contact</a>
     </nav>
     <a href="#" id="download-cv-btn" class="btn btn-gradient btn-small" download>Download CV</a>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
+<main id="main">
 <section id="top" class="hero">
   <div class="hero-bg">
     <div class="blob blob-1"></div>
@@ -66,7 +84,7 @@
         <div class="photo-glow"></div>
         <div class="orbit orbit-1"></div>
         <div class="orbit orbit-2"></div>
-        <img id="hero-photo" src="" alt="Armin Rafiqin">
+        <img id="hero-photo" src="images/profile.webp" alt="Armin Rafiqin" width="413" height="531" fetchpriority="high">
       </div>
       <div id="hero-float-cards"></div>
     </div>
@@ -182,29 +200,32 @@
 
     <form id="contact-form" class="contact-form">
       <div class="form-row">
-        <input type="text" name="name" placeholder="Your name" required>
-        <input type="email" name="email" placeholder="Your email" required>
+        <label>Name<input type="text" name="name" placeholder="Your name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
       </div>
-      <textarea name="message" rows="6" placeholder="Your message" required></textarea>
+      <label>Message<textarea name="message" rows="6" placeholder="Your message" required></textarea></label>
       <button type="submit" class="btn btn-gradient" id="contact-submit">Send Message</button>
-      <p id="contact-status" class="contact-status"></p>
+      <p id="contact-status" class="contact-status" role="status"></p>
     </form>
   </div>
 </section>
+
+</main>
 
 <footer class="footer">
   <div class="container footer-inner">
     <span>Armin Rafiqin</span>
     <span id="footer-links"></span>
-    <span>&copy; 2026 Armin Rafiqin. All rights reserved.</span>
+    <span>&copy; <span id="footer-year">2026</span> Armin Rafiqin. All rights reserved.</span>
   </div>
 </footer>
 
 <div class="modal-overlay" id="modal-overlay">
-  <div class="modal-box">
-    <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
     <div id="modal-gallery" style="display:none;">
-      <img id="modal-main-image" class="modal-image" src="" alt="">
+      <img id="modal-main-image" class="modal-image" alt="">
+      <video id="modal-video" class="modal-image" muted loop playsinline controls></video>
       <div id="modal-thumbs" class="modal-thumbs"></div>
     </div>
     <p class="modal-tag" id="modal-tag" style="display:none;"></p>

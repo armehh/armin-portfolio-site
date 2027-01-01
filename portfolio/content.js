@@ -12,18 +12,18 @@ const CONTENT = {
       "clean UI/UX",
     ],
     location: "Sepang, Selangor, Malaysia",
-    phoneDisplay: "011-631 3080",
-    phoneHref: "tel:+60116313080",
+    phoneDisplay: "011-6313 0800",
+    phoneHref: "tel:+601163130800",
     email: "arminrafiqin@gmail.com",
     linkedinUrl: "https://linkedin.com/in/armin-rafiqin",
     githubUrl: "https://github.com/armehh",
     cvFile: "Armin_Rafiqin_CV.pdf",
-    photo: "images/profile.png",
+    photo: "images/profile.webp",
     stats: [
       { target: 3, decimals: 0, label: "Awards & Certificates" },
       { target: 4, decimals: 0, label: "Shipped Projects" },
       { target: 2, decimals: 0, label: "Leadership Roles" },
-      { target: 8, decimals: 0, label: "Languages & Tools*" },
+      { target: 9, decimals: 0, label: "Programming Languages" },
     ],
 
     floatCards: [
@@ -80,7 +80,7 @@ const CONTENT = {
         body: [
           "Coming from my time at PERTAMA, I wanted to bring that experience into a different kind of organization — one working across the entire Selangor student community at UKM rather than a single faculty.",
         ],
-   images: ["images/permas-1.jpg", "images/permas-2.JPG"],
+   images: ["images/permas-1.webp", "images/permas-2.webp"],
       },
     },
     {
@@ -96,7 +96,7 @@ const CONTENT = {
         body: [
           "This was my first time joining a student organization, so there was a real learning curve — but it paid off when I received the Best Executive award, which meant a lot considering I was starting from zero.",
         ],
-        images: ["images/pertama-1.jpg", "images/pertama-2.jpg"],
+        images: ["images/pertama-1.webp", "images/pertama-2.webp"],
       },
     },
   ],
@@ -105,6 +105,8 @@ const CONTENT = {
     {
       tag: "Unity · Final Year Project",
       title: "Dam Haji 3D",
+      media: { video: "images/dam-haji.mp4", poster: "images/dam-haji-poster.webp", layout: "phone" },
+      stack: ["Unity 6", "C#", "SQLite", "Android"],
       subtitle: "3D Digital Adaptation of a Traditional Malay Board Game",
       repoUrl: "",
       bullets: [
@@ -117,12 +119,14 @@ const CONTENT = {
           "My Final Year Project for the Bachelor of Software Engineering (Multimedia System Development) programme at UKM, supervised by Dr. Zurina binti Muda, Faculty of Information Science and Technology.",
           "Built in Unity 6.3 LTS with C# and SQLite for persistent local data storage, targeting Android (with adaptive icons and a splash screen) alongside PC/editor support. Core systems included GameManager.cs for AI capture logic and win detection, Menu.cs for the leaderboard panel, and CameraController.cs for camera switching.",
         ],
-        images: ["images/dam-haji.gif"],
+        images: [],
       },
     },
     {
       tag: "Mobile · Requirement Engineering",
       title: "UKM SkillShare",
+      media: { video: "images/ukm-skillshare.mp4", poster: "images/ukm-skillshare-poster.webp", layout: "phone" },
+      stack: ["Android Studio", "ERD / DFD", "UML", "User Research"],
       subtitle: "Peer-to-Peer Learning Platform",
       repoUrl: "",
       bullets: [
@@ -135,12 +139,14 @@ const CONTENT = {
           "UKM SkillShare addresses a real gap identified through stakeholder research: students often have skills worth sharing (Excel, Canva, programming, languages) but no centralized platform to connect with peers for skill-sharing, mentoring, and collaborative learning.",
           "As Project Leader, I coordinated requirement elicitation, led system design discussions, and managed scheduling, risk assessment, and task delegation across a 4-person team — myself as Project Leader, plus a Designer, Tester, and Requirements Analyst.",
         ],
-        images: ["images/ukm-skillshare.gif"],
+        images: [],
       },
     },
     {
       tag: "Unity · C#",
       title: "HP Ancient Trials",
+      media: { video: "images/hp-ancient-trials.mp4", poster: "images/hp-ancient-trials-poster.webp", layout: "wide" },
+      stack: ["Unity 6", "C#", "3ds Max"],
       subtitle: "3D Puzzle-Adventure Game",
       repoUrl: "",
       bullets: [
@@ -152,12 +158,14 @@ const CONTENT = {
         body: [
           "An individual assignment for the Multimedia Game course, built to apply and demonstrate new knowledge in Unity 6, C#, the Unity Asset Store, and Autodesk 3ds Max.",
         ],
-        images: ["images/hp-ancient-trials.gif"],
+        images: [],
       },
     },
     {
       tag: "Full-Stack · Web",
       title: "PHP-Based Web Ordering System",
+      media: { flow: ["Products", "Orders", "Customers"] },
+      stack: ["PHP", "MySQL", "CRUD"],
       subtitle: "Full-Stack Web Application",
       repoUrl: "",
       bullets: [
